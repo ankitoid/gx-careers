@@ -1,8 +1,24 @@
 import React, { useEffect, useState } from 'react'
 import JobCard from './JobCard'
-import JobFilters from './JobFilters'
-
+// import JobFilters from './JobFilters'
+import logo from "../../assets/logo-gx.png"
 const API_URL = 'http://3.85.242.139:8003/api/create_job/public/jobs/'
+
+
+function cleanHTML(html) {
+  if (!html) return "";
+
+  // Remove background colors
+  html = html.replace(/background-color:\s*[^;"]+;?/gi, "");
+
+  // Remove inline text colors
+  html = html.replace(/color:\s*[^;"]+;?/gi, "");
+
+  // Remove font size
+  html = html.replace(/font-size:\s*[^;"]+;?/gi, "");
+
+  return html;
+}
 
 export default function CareersPage() {
   const [jobs, setJobs] = useState([])
@@ -97,10 +113,8 @@ export default function CareersPage() {
   return (
     <div
       className="
-        min-h-screen 
-        bg-white
-        text-gray-700
-        py-10
+       min-h-screen bg-gradient-to-r from-emerald-50 via-white to-emerald-50 p-6 text-sm
+        
       "
     >
       <div className="max-w-6xl mx-auto p-6">
@@ -129,7 +143,7 @@ export default function CareersPage() {
             </div>
 
             <img
-              src="https://globalxperts.net/assets/a-D1gF-xVD.png"
+              src={logo}
               alt="careers"
               className="hidden sm:block h-20 object-contain opacity-90"
             />
