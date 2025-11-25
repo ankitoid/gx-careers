@@ -1,6 +1,6 @@
 import React from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
-import CareersPage from './pages/Careers/index'
+import CareersPage from './pages/careers/CareersPage'
 import JobDetails from './pages/JobDetails/JobDetails'
 import CandidateForm from './pages/CandidateForm'
 
